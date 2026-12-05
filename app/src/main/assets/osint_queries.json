@@ -1,0 +1,269 @@
+{
+ "version": "2026-12-05",
+ "intro": {
+  "hr": "Gotovi upiti za istraživanje javno dostupnih informacija o komercijalnom spywareu: objavljene IOC domene, javni dokumenti i vlasnički registri. Upiti se otvaraju u vašem pregledniku; aplikacija ništa ne dohvaća sama.",
+  "en": "Ready-made queries for researching publicly available information on commercial spyware: published IOC domains, public documents and ownership registries. Queries open in your browser; the app fetches nothing itself."
+ },
+ "exclusion": {
+  "hr": "Namjerno izostavljeno: općeniti dorkovi tipa \"index of\", admin/login paneli i krivo konfigurirani poslužitelji. Oni pronalaze ranjive sustave nepovezanih trećih strana i nisu potrebni za obrambeno istraživanje. Ne pokušavajte se prijaviti, skenirati ni pristupati sustavima bez dopuštenja (Kazneni zakon RH, čl. 266.).",
+  "en": "Deliberately excluded: generic \"index of\", admin/login-panel and misconfigured-server dorks. They find vulnerable systems of unrelated third parties and are not needed for defensive research. Never try to log in to, scan or access systems without permission (Croatian Criminal Code art. 266; similar laws everywhere)."
+ },
+ "ethics": {
+  "hr": "Etika: koristite samo javne izvore, ne preuzimajte procurjele osobne podatke, provjerite svaki nalaz u dva neovisna izvora i razlikujte potvrđene činjenice od navoda. Objavljivanje IOC-a koordinirajte s Citizen Labom, Amnesty Security Labom ili Access Now.",
+  "en": "Ethics: use public sources only, don't download leaked personal data, confirm every finding in two independent sources and separate confirmed facts from allegations. Coordinate publishing IOCs with Citizen Lab, Amnesty Security Lab or Access Now."
+ },
+ "categories": [
+  {
+   "id": "ioc",
+   "title_hr": "1. Objavljena infrastruktura vendora (IOC domene)",
+   "title_en": "1. Published vendor infrastructure (IOC domains)",
+   "desc_hr": "Što je javno napisano o domenama koje su istraživači već objavili kao IOC. Pasivno: pretraživači, certifikati i javne baze, bez kontaktiranja samih poslužitelja.",
+   "desc_en": "What has been published about domains researchers already released as IOCs. Passive: search engines, certificates and public databases, without contacting the servers themselves.",
+   "items": [
+    {
+     "q": "\"mtrtb.com\" OR \"mydsp.io\" OR \"controlium.net\" OR \"powerium.net\" -site:mtrtb.com",
+     "type": "google",
+     "purpose_hr": "Izvještaji i spomeni Discover-Tech/Controlium ad-tech domena (Citizen Lab 195).",
+     "purpose_en": "Reports and mentions of Discover-Tech/Controlium ad-tech domains (Citizen Lab 195)."
+    },
+    {
+     "q": "\"fearevolve.com\" OR \"jobmarcher.com\" OR \"insightenterprisells.com\" OR \"plasticbells.com\"",
+     "type": "google",
+     "purpose_hr": "Threat-intel spomeni Candiru C&C domena iz izvještaja AdFection.",
+     "purpose_en": "Threat-intel mentions of Candiru C&C domains from the AdFection report."
+    },
+    {
+     "q": "site:citizenlab.ca \"Discover-Tech\" OR \"Controlium\" OR \"AdFection\"",
+     "type": "google",
+     "purpose_hr": "Izvorni Citizen Lab materijali o AdFectionu.",
+     "purpose_en": "Original Citizen Lab material on AdFection."
+    },
+    {
+     "q": "site:citizenlab.ca Pegasus OR Predator OR Candiru OR Graphite 2026",
+     "type": "google",
+     "purpose_hr": "Najnovija Citizen Lab istraživanja o plaćeničkom spywareu.",
+     "purpose_en": "Latest Citizen Lab research on mercenary spyware."
+    },
+    {
+     "q": "site:amnesty.org \"Security Lab\" spyware 2026",
+     "type": "google",
+     "purpose_hr": "Amnesty Security Lab istraživanja.",
+     "purpose_en": "Amnesty Security Lab investigations."
+    },
+    {
+     "q": "https://crt.sh/?q=%25.controlium.net",
+     "type": "url",
+     "purpose_hr": "Certificate Transparency zapisi (javni) za poddomene objavljene IOC domene.",
+     "purpose_en": "Public Certificate Transparency records for subdomains of a published IOC domain."
+    },
+    {
+     "q": "https://crt.sh/?q=%25.mtrtb.com",
+     "type": "url",
+     "purpose_hr": "CT zapisi za mtrtb.com (Discover-Tech).",
+     "purpose_en": "CT records for mtrtb.com (Discover-Tech)."
+    },
+    {
+     "q": "https://urlscan.io/search/#domain:mtrtb.com",
+     "type": "url",
+     "purpose_hr": "Javni urlscan.io rezultati za IOC domenu (tuđa, već obavljena skeniranja).",
+     "purpose_en": "Public urlscan.io results for an IOC domain (scans already made by others)."
+    },
+    {
+     "q": "https://www.virustotal.com/gui/domain/fearevolve.com",
+     "type": "url",
+     "purpose_hr": "VirusTotal pregled domene (zahtijeva besplatnu prijavu za detalje).",
+     "purpose_en": "VirusTotal domain view (free login for details)."
+    },
+    {
+     "q": "https://github.com/mvt-project/mvt-indicators",
+     "type": "url",
+     "purpose_hr": "Službeni repozitorij MVT IOC-ova (STIX2) koje aplikacija i sama preuzima.",
+     "purpose_en": "Official MVT IOC repository (STIX2) that the app also downloads."
+    },
+    {
+     "q": "https://github.com/AmnestyTech/investigations",
+     "type": "url",
+     "purpose_hr": "Amnesty Tech IOC-ovi po istragama (NSO, Cytrox, NoviSpy…).",
+     "purpose_en": "Amnesty Tech IOCs per investigation (NSO, Cytrox, NoviSpy…)."
+    }
+   ]
+  },
+  {
+   "id": "docs",
+   "title_hr": "2. Javni i procurjeli dokumenti",
+   "title_en": "2. Public and leaked documents",
+   "desc_hr": "Ugovori, javne nabave, saborska i europarlamentarna izvješća, sudski spisi. Tražite izvorne dokumente institucija.",
+   "desc_en": "Contracts, procurement, parliamentary reports and court filings. Look for original institutional documents.",
+   "items": [
+    {
+     "q": "filetype:pdf \"NSO Group\" \"Pegasus\" contract OR ugovor OR licence",
+     "type": "google",
+     "purpose_hr": "Javno objavljeni ugovori ili licence za Pegasus.",
+     "purpose_en": "Publicly released Pegasus contracts or licences."
+    },
+    {
+     "q": "filetype:pdf site:europarl.europa.eu PEGA spyware report",
+     "type": "google",
+     "purpose_hr": "Izvješća i zapisnici odbora PEGA Europskog parlamenta.",
+     "purpose_en": "European Parliament PEGA committee reports and minutes."
+    },
+    {
+     "q": "filetype:pdf \"Intellexa\" OR \"Cytrox\" OR \"Predator\" export licence OR \"dual-use\"",
+     "type": "google",
+     "purpose_hr": "Dokumenti o izvoznim dozvolama za Predator.",
+     "purpose_en": "Documents on Predator export licences."
+    },
+    {
+     "q": "filetype:pdf OR filetype:xlsx \"Candiru\" OR \"Saito Tech\" OR \"Integrity Labs\"",
+     "type": "google",
+     "purpose_hr": "Dokumenti koji spominju Candiru i njegove nazive tvrtki.",
+     "purpose_en": "Documents mentioning Candiru and its company names."
+    },
+    {
+     "q": "filetype:pdf \"Paragon\" \"Graphite\" spyware",
+     "type": "google",
+     "purpose_hr": "Dokumenti o Paragon Graphite.",
+     "purpose_en": "Documents on Paragon Graphite."
+    },
+    {
+     "q": "site:sabor.hr nadzor OR špijunski OR \"presretanje komunikacija\"",
+     "type": "google",
+     "purpose_hr": "Saborski dokumenti o nadzoru i presretanju komunikacija.",
+     "purpose_en": "Croatian Parliament documents on surveillance and interception."
+    },
+    {
+     "q": "site:gov.hr filetype:pdf \"tajni nadzor\" OR \"špijunski softver\"",
+     "type": "google",
+     "purpose_hr": "Vladini dokumenti o tajnom nadzoru.",
+     "purpose_en": "Croatian government documents on covert surveillance."
+    },
+    {
+     "q": "site:eojn.nn.hr OR site:nn.hr \"nadzor telekomunikacija\" OR \"forenzički softver\"",
+     "type": "google",
+     "purpose_hr": "Javna nabava i Narodne novine: nabava nadzornih/forenzičkih alata.",
+     "purpose_en": "Public procurement and Official Gazette: purchases of surveillance/forensic tools."
+    },
+    {
+     "q": "site:courtlistener.com \"WhatsApp\" \"NSO Group\"",
+     "type": "google",
+     "purpose_hr": "Spisi predmeta WhatsApp protiv NSO (N.D. Cal.).",
+     "purpose_en": "Court filings in WhatsApp v. NSO (N.D. Cal.)."
+    },
+    {
+     "q": "site:eppo.europa.eu spyware OR Intellexa",
+     "type": "google",
+     "purpose_hr": "Priopćenja Ureda europskog javnog tužitelja (EPPO).",
+     "purpose_en": "European Public Prosecutor's Office (EPPO) releases."
+    }
+   ]
+  },
+  {
+   "id": "registries",
+   "title_hr": "3. Vlasničke strukture i javni registri",
+   "title_en": "3. Ownership structures and public registries",
+   "desc_hr": "Službeni registri tvrtki, sankcija i lobiranja. Podaci su javni po zakonu.",
+   "desc_en": "Official company, sanctions and lobbying registries. The data is public by law.",
+   "items": [
+    {
+     "q": "https://sudreg.pravosudje.hr/",
+     "type": "url",
+     "purpose_hr": "Sudski registar RH: vlasnici i osobe ovlaštene za zastupanje hrvatskih tvrtki.",
+     "purpose_en": "Croatian court registry: owners and representatives of Croatian companies."
+    },
+    {
+     "q": "https://www.fina.hr/",
+     "type": "url",
+     "purpose_hr": "FINA: javne objave financijskih izvještaja (RGFI).",
+     "purpose_en": "FINA: public annual financial statements (RGFI)."
+    },
+    {
+     "q": "https://transparency-register.europa.eu/",
+     "type": "url",
+     "purpose_hr": "EU registar transparentnosti: lobiranje vendora nadzora u EU.",
+     "purpose_en": "EU Transparency Register: surveillance vendors lobbying in the EU."
+    },
+    {
+     "q": "https://opencorporates.com/companies?q=Intellexa",
+     "type": "url",
+     "purpose_hr": "OpenCorporates: tvrtke povezane s Intellexom u više jurisdikcija.",
+     "purpose_en": "OpenCorporates: Intellexa-linked companies across jurisdictions."
+    },
+    {
+     "q": "https://opencorporates.com/companies?q=Discover-Tech",
+     "type": "url",
+     "purpose_hr": "OpenCorporates: Discover-Tech i povezani subjekti.",
+     "purpose_en": "OpenCorporates: Discover-Tech and related entities."
+    },
+    {
+     "q": "https://sanctionssearch.ofac.treas.gov/",
+     "type": "url",
+     "purpose_hr": "OFAC popis sankcija SAD-a (Intellexa, Tal Dilian sankcionirani 2024.).",
+     "purpose_en": "US OFAC sanctions list (Intellexa, Tal Dilian sanctioned in 2024)."
+    },
+    {
+     "q": "site:federalregister.gov \"Entity List\" \"NSO Group\" OR \"Candiru\" OR \"Intellexa\" OR \"Cytrox\"",
+     "type": "google",
+     "purpose_hr": "US Entity List odluke (NSO i Candiru, studeni 2021.; Intellexa i Cytrox, srpanj 2023.).",
+     "purpose_en": "US Entity List rules (NSO and Candiru, Nov 2021; Intellexa and Cytrox, Jul 2023)."
+    },
+    {
+     "q": "https://www.sanctionsmap.eu/",
+     "type": "url",
+     "purpose_hr": "EU karta sankcija (provjera eventualnih EU mjera).",
+     "purpose_en": "EU sanctions map (check for any EU measures)."
+    },
+    {
+     "q": "https://find-and-update.company-information.service.gov.uk/search?q=Paragon",
+     "type": "url",
+     "purpose_hr": "UK Companies House: pretraga tvrtki (npr. Paragon).",
+     "purpose_en": "UK Companies House: company search (e.g. Paragon)."
+    },
+    {
+     "q": "\"Intellexa\" site:businessregistry.gr OR site:gemi.gov.gr",
+     "type": "google",
+     "purpose_hr": "Grčki registar GEMI (Predatorgate).",
+     "purpose_en": "Greek GEMI registry (Predatorgate)."
+    }
+   ]
+  },
+  {
+   "id": "context",
+   "title_hr": "4. Kontekst, presude i obavijesti o napadima",
+   "title_en": "4. Context, verdicts and attack notifications",
+   "desc_hr": "Zamjena za izostavljenu kategoriju admin-panela: pouzdani izvori o slučajevima, presudama i obavijestima žrtvama.",
+   "desc_en": "Replaces the excluded admin-panel category: reliable sources on cases, verdicts and victim notifications.",
+   "items": [
+    {
+     "q": "\"Predatorgate\" presuda OR verdict 2026 Athens",
+     "type": "google",
+     "purpose_hr": "Presuda atenskog suda u slučaju Predatorgate (2026.).",
+     "purpose_en": "Athens court verdict in the Predatorgate case (2026)."
+    },
+    {
+     "q": "\"Apple threat notification\" mercenary spyware 2026",
+     "type": "google",
+     "purpose_hr": "Apple obavijesti o prijetnjama (pokazatelj ciljanja).",
+     "purpose_en": "Apple threat notifications (indicator of targeting)."
+    },
+    {
+     "q": "site:accessnow.org spyware Serbia OR Croatia OR Balkans",
+     "type": "google",
+     "purpose_hr": "Access Now izvještaji o regiji.",
+     "purpose_en": "Access Now reports on the region."
+    },
+    {
+     "q": "site:sharefoundation.info Pegasus OR spyware",
+     "type": "google",
+     "purpose_hr": "SHARE Foundation (Srbija): slučajevi spywarea u regiji.",
+     "purpose_en": "SHARE Foundation (Serbia): spyware cases in the region."
+    },
+    {
+     "q": "site:azop.hr nadzor OR spyware OR \"povreda osobnih podataka\"",
+     "type": "google",
+     "purpose_hr": "AZOP odluke i mišljenja relevantni za nadzor.",
+     "purpose_en": "Croatian DPA (AZOP) decisions and opinions relevant to surveillance."
+    }
+   ]
+  }
+ ]
+}
