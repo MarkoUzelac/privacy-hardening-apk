@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Opt-in "smsguard" flavor only (sideloading). Adds RECEIVE_SMS so incoming SMS links can be
+     checked automatically, and optional READ_CONTACTS to tell unknown senders apart. Google Play
+     restricts SMS permissions (SMS & Call Log policy), so this flavor is not meant for Play. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <application>
+        <receiver
+            android:name=".sms.SmsLinkReceiver"
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter>
+                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>
