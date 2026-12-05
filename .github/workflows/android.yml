@@ -1,0 +1,94 @@
+name: Android CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Create or update a GitHub Release with this tag (e.g. v1.0.0). Leave empty to only build."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-${{ github.ref }}-${{ inputs.release_tag || 'build' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+
+      - name: Optional release signing key (repository secrets)
+        env:
+          KS_B64: ${{ secrets.RELEASE_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "PHA_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "Using release keystore from secrets."
+          else
+            echo "No RELEASE_KEYSTORE_B64 secret: APKs are signed with the runner's debug key (see README, 'Signing')."
+          fi
+
+      - name: Unit tests
+        env:
+          PHA_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          PHA_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          PHA_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: gradle --no-daemon --stacktrace testStandardDebugUnitTest
+
+      - name: Build release APKs (standard + smsguard)
+        env:
+          PHA_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          PHA_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          PHA_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: gradle --no-daemon --stacktrace assembleStandardRelease assembleSmsguardRelease
+
+      - name: Collect APKs and checksums
+        run: |
+          set -e
+          VERSION=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          mkdir -p out-apk
+          cp app/build/outputs/apk/standard/release/app-standard-release.apk "out-apk/privacy-hardening-${VERSION}.apk"
+          cp app/build/outputs/apk/smsguard/release/app-smsguard-release.apk "out-apk/privacy-hardening-${VERSION}-smsguard.apk"
+          APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
+          cd out-apk
+          sha256sum *.apk > SHA256SUMS.txt
+          for f in *.apk; do echo "== $f" >> SIGNING-CERTS.txt; "$APKSIGNER" verify --print-certs "$f" >> SIGNING-CERTS.txt; done
+          cat SHA256SUMS.txt SIGNING-CERTS.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: privacy-hardening-apks
+          path: out-apk/
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.release_tag != ''
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.release_tag || github.ref_name }}
+          target_commitish: ${{ github.sha }}
+          name: Privacy Hardening ${{ inputs.release_tag || github.ref_name }}
+          body_path: RELEASE_NOTES.md
+          files: |
+            out-apk/*.apk
+            out-apk/SHA256SUMS.txt
+            out-apk/SIGNING-CERTS.txt
