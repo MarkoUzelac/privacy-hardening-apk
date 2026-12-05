@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Zaštita privatnosti</string>
+    <string name="lang_code" translatable="false">hr</string>
+    <string name="link_check_title">Provjeri poveznicu</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Privacy Hardening</string>
+    <string name="lang_code" translatable="false">en</string>
+    <string name="link_check_title">Check link</string>
+</resources>
