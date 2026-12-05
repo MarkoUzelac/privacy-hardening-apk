@@ -4,7 +4,9 @@ on:
   push:
     branches: [main]
     tags: ['v*']
+    paths-ignore: ['**.md', 'docs/**', '**.pdf', '**.b64', 'tools/**']
   pull_request:
+    paths-ignore: ['**.md', 'docs/**', '**.pdf', '**.b64', 'tools/**']
   workflow_dispatch:
     inputs:
       release_tag:
