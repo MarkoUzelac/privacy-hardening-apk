@@ -1,0 +1,36 @@
+# The repository is edited through an API that only accepts text files.
+# Binary files (PDFs) are therefore committed as <name>.b64 and decoded here.
+name: Decode base64 binaries
+
+on:
+  push:
+    branches: [main]
+    paths: ["**.b64"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode *.b64 files and commit the binaries
+        run: |
+          set -e
+          found=0
+          while IFS= read -r -d '' f; do
+            out="${f%.b64}"
+            base64 -d "$f" > "$out"
+            git rm -q "$f"
+            git add "$out"
+            echo "decoded $f -> $out"
+            found=1
+          done < <(find . -name '*.b64' -not -path './.git/*' -print0)
+          if [ "$found" = 1 ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Decode base64 binaries [skip ci]"
+            git push
+          fi
